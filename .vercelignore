@@ -1,0 +1,12 @@
+# Upload only the source Vercel needs to build the site.
+node_modules
+.next
+out
+build
+coverage
+.env*
+.impeccable
+.vercel
+*.tsbuildinfo
+*.pem
+*.log

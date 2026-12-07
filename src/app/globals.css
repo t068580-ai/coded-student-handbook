@@ -1,26 +1,680 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-ink-950: #020d15;
+  --color-ink-900: #05161f;
+  --color-ink-850: #071d28;
+  --color-ink-800: #0a2733;
+  --color-ink-700: #113846;
+  --color-ink-600: #1b4b5a;
+
+  --color-teal-200: #b5f6ee;
+  --color-teal-300: #7cefe0;
+  --color-teal-400: #2fdcc8;
+  --color-teal-500: #14c1ae;
+  --color-teal-600: #0c9e90;
+  --color-teal-700: #097a70;
+  --color-teal-800: #075e57;
+
+  --color-paper: #f1f6f6;
+  --color-paper-2: #e6efef;
+  --color-line: #d2e2e2;
+  --color-line-2: #bcd3d3;
+  --color-text: #0a1d27;
+  --color-faint: #6b828c;
+
+  --color-amber: #b7790b;
+  --color-amber-soft: #fdf3dc;
+  --color-rose: #c8343a;
+  --color-rose-soft: #fde8e8;
+  --color-green: #17804a;
+  --color-green-soft: #e1f5e9;
+  --color-sky: #1f6fb2;
+  --color-sky-soft: #e3eff9;
+
+  --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --header-h: 64px;
+  --background: #f1f6f6;
+  --foreground: #0a1d27;
+  --card: #ffffff;
+  --card-foreground: #0a1d27;
+  --popover: #ffffff;
+  --popover-foreground: #0a1d27;
+  --primary: #097a70;
+  --primary-foreground: #ffffff;
+  --secondary: #e6efef;
+  --secondary-foreground: #0a1d27;
+  --muted: #e6efef;
+  --muted-foreground: #47606b;
+  --accent: #def2ef;
+  --accent-foreground: #075e57;
+  --destructive: #c8343a;
+  --border: #d2e2e2;
+  --input: #c4d8d8;
+  --ring: #14c1ae;
+  --chart-1: #14c1ae;
+  --chart-2: #1f6fb2;
+  --chart-3: #b7790b;
+  --chart-4: #c8343a;
+  --chart-5: #0a2733;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a1d27;
+  --sidebar-primary: #097a70;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #def2ef;
+  --sidebar-accent-foreground: #075e57;
+  --sidebar-border: #d2e2e2;
+  --sidebar-ring: #14c1ae;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-teal-600);
+}
+
+html[dir="rtl"] body {
+  line-height: 1.85;
+}
+html[dir="ltr"] body {
+  line-height: 1.65;
+}
+
+/* Browser surfaces */
+::selection {
+  background: color-mix(in oklab, var(--color-teal-400) 45%, transparent);
+  color: var(--color-ink-950);
+}
+.dark-surface ::selection {
+  background: color-mix(in oklab, var(--color-teal-400) 55%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
+.dark-surface,
+.dark-surface * {
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-2);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+a {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display type: Arabic glyphs need room, Latin can be tight */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-wrap: balance;
+}
+html[dir="ltr"] .display {
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+html[dir="rtl"] .display {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.prose-measure {
+  max-width: 70ch;
+}
+
+/* Inline code chips inside content */
+.chip-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.08em 0.4em;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--color-teal-500) 10%, white);
+  color: var(--color-teal-800);
+  border: 1px solid color-mix(in oklab, var(--color-teal-500) 22%, white);
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+  line-height: 1.5;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+.dark-surface .chip-code {
+  background: color-mix(in oklab, var(--color-teal-400) 12%, transparent);
+  color: var(--color-teal-200);
+  border-color: color-mix(in oklab, var(--color-teal-400) 25%, transparent);
+}
+
+/* Subtle blueprint grid used on dark covers (echoes the handbook covers) */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-teal-300) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-teal-300) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 80%);
+}
+
+.cover-bg {
+  background:
+    radial-gradient(120% 80% at 70% 110%, color-mix(in oklab, var(--color-teal-500) 38%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 60% at 10% -10%, color-mix(in oklab, var(--color-teal-700) 35%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--color-ink-950) 0%, var(--color-ink-900) 55%, var(--color-ink-800) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Flow arrows: travelling dash */
+@keyframes dash-travel {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.dash-travel {
+  stroke-dasharray: 6 6;
+  animation: dash-travel 1.2s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.35;
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-display-face), var(--font-body), system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: #020d15;
+  --foreground: #e6fbf8;
+  --card: #05161f;
+  --card-foreground: #e6fbf8;
+  --popover: #05161f;
+  --popover-foreground: #e6fbf8;
+  --primary: #2fdcc8;
+  --primary-foreground: #020d15;
+  --secondary: rgb(255 255 255 / 0.06);
+  --secondary-foreground: #e6fbf8;
+  --muted: #0a2733;
+  --muted-foreground: #9fc9c3;
+  --accent: rgb(47 220 200 / 0.12);
+  --accent-foreground: #ffffff;
+  --destructive: #f07a8a;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #2fdcc8;
+  --chart-1: #2fdcc8;
+  --chart-2: #6cb8f0;
+  --chart-3: #f1b84c;
+  --chart-4: #f07a8a;
+  --chart-5: #e6fbf8;
+  --sidebar: #05161f;
+  --sidebar-foreground: #e6fbf8;
+  --sidebar-primary: #2fdcc8;
+  --sidebar-primary-foreground: #020d15;
+  --sidebar-accent: rgb(47 220 200 / 0.12);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #2fdcc8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* dark islands (header, diagrams, code cards) inherit their own text colour */
+  .dark {
+    color: var(--foreground);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Pulse travelling along a flow connector (vertical on phones, horizontal on md+) */
+@keyframes flow-y { 0% { top: 0; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { top: calc(100% - 8px); opacity: 0 } }
+@keyframes flow-x { 0% { inset-inline-start: 0; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { inset-inline-start: calc(100% - 8px); opacity: 0 } }
+.flow-pulse { inset-inline-start: calc(50% - 4px); animation: flow-y 1.6s var(--ease-out-quint) infinite; }
+@media (min-width: 768px) {
+  .flow-pulse { top: calc(50% - 4px); animation-name: flow-x; }
+}
+
+/* =====================================================================
+   MOTION SYSTEM
+   Rules of the house: content is visible without JavaScript; motion never
+   blocks reading; everything below is switched off under reduced motion.
+   ===================================================================== */
+
+/* ---------- Scroll reveals (src/components/motion/Reveal.tsx)
+   Nothing is hidden in the server HTML. After hydration, Reveal marks only the
+   elements still below the fold as "out", then "in" when they scroll into view. */
+.reveal[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out-quint),
+    translate 0.7s var(--ease-out-quint);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-reveal="out"] {
+  opacity: 0;
+  translate: 0 18px;
+}
+/* stagger: the container stays put, its children arrive one after another */
+.reveal-stagger[data-reveal] {
+  transition: none;
+}
+.reveal-stagger[data-reveal="out"] {
+  opacity: 1;
+  translate: none;
+}
+.reveal-stagger[data-reveal] > * {
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    translate 0.6s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-stagger[data-reveal="out"] > * {
+  opacity: 0;
+  translate: 0 16px;
+}
+.reveal-stagger > :nth-child(2) { --i: 1; }
+.reveal-stagger > :nth-child(3) { --i: 2; }
+.reveal-stagger > :nth-child(4) { --i: 3; }
+.reveal-stagger > :nth-child(5) { --i: 4; }
+.reveal-stagger > :nth-child(6) { --i: 5; }
+.reveal-stagger > :nth-child(7) { --i: 6; }
+.reveal-stagger > :nth-child(8) { --i: 7; }
+.reveal-stagger > :nth-child(n + 9) { --i: 8; }
+
+/* ---------- Entrance on load (pure CSS, so it also runs before hydration) */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    filter: blur(6px);
+  }
+}
+.enter {
+  animation: rise-in 0.9s var(--ease-out-quint) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+
+/* ---------- Count-up numbers (src/components/motion/Count.tsx), pure CSS */
+@property --count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.count-up {
+  --count: var(--to);
+  counter-reset: count var(--count);
+  display: inline-block;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.count-up::after {
+  content: counter(count);
+}
+@keyframes count-up {
+  from {
+    --count: 0;
+  }
+}
+.count-now .count-up,
+[data-reveal="in"] .count-up {
+  animation: count-up 1.8s var(--ease-out-quint) both;
+  animation-delay: var(--count-delay, 0.35s);
+}
+
+/* ---------- Reading progress (lesson pages) */
+.reading-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--color-teal-600), var(--color-teal-400));
+  box-shadow: 0 0 12px rgb(47 220 200 / 0.55);
+}
+html[dir="rtl"] .reading-bar {
+  transform-origin: right;
+  background: linear-gradient(270deg, var(--color-teal-600), var(--color-teal-400));
+}
+
+/* ---------- Cursor spotlight + tilt (src/components/motion/PointerFx.tsx sets the variables) */
+[data-spot]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    var(--spot-size, 280px) circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--color-teal-400) var(--spot-alpha, 14%), transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-spot]:hover::after {
+    opacity: 1;
+  }
+  [data-tilt] {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s var(--ease-out-quint);
+  }
+}
+
+/* ---------- Small feedback animations */
+@keyframes pop {
+  0% { scale: 1; }
+  40% { scale: 1.18; }
+  100% { scale: 1; }
+}
+.animate-pop {
+  animation: pop 0.45s var(--ease-out-quint);
+}
+@keyframes shake {
+  0%, 100% { translate: 0; }
+  20% { translate: -6px; }
+  40% { translate: 6px; }
+  60% { translate: -4px; }
+  80% { translate: 4px; }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+@keyframes bob {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -5px; rotate: -4deg; }
+}
+.animate-bob {
+  animation: bob 3.2s ease-in-out infinite;
+}
+@keyframes hint-hand {
+  0%, 100% { translate: -4px 0; }
+  50% { translate: 4px 0; }
+}
+.scene-hint-hand {
+  animation: hint-hand 1.6s ease-in-out infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* highlighter that sweeps across a word when its section is revealed */
+.mark-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 3px;
+  padding-bottom: 0.08em;
+}
+html[dir="rtl"] .mark-sweep {
+  background-position: 100% 92%;
+}
+[data-reveal] .mark-sweep {
+  transition: background-size 0.9s var(--ease-out-quint) 0.45s;
+}
+[data-reveal="out"] .mark-sweep {
+  background-size: 0% 3px;
+}
+
+/* ---------- Marquee band (tools of the course) */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Scroll-linked parallax (progressive enhancement: static where unsupported) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes parallax-y {
+      from { transform: translate3d(0, -3%, 0) scale(1.07); }
+      to { transform: translate3d(0, 3%, 0) scale(1.07); }
+    }
+    .parallax {
+      animation: parallax-y linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* ---------- Page transitions (React <ViewTransition>, see app/[lang]/…/page.tsx) */
+::view-transition {
+  pointer-events: none;
+}
+/* RTL fix, do not remove. In a right-to-left document Chrome places the transition overlay one viewport to the
+   right, so in Arabic the whole page (header included) went blank for the length of every transition while English
+   looked fine. Pinning the overlay to the top-left corner with an explicit size fixes it in both directions. */
+::view-transition {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100vw;
+  height: 100vh;
+  direction: ltr;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes vt-slide-x {
+  from {
+    translate: var(--slide-offset) 0;
+  }
+}
+/* forward = deeper into the course, back = towards the week. Mirrored for Arabic.
+   Keep these short: the header is part of the transition and ignores clicks until it ends. */
+::view-transition-old(.nav-forward) {
+  --slide-offset: -40px;
+  animation:
+    110ms ease-in both vt-fade reverse,
+    260ms ease-in-out both vt-slide-x reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 40px;
+  animation:
+    190ms ease-out 70ms both vt-fade,
+    260ms var(--ease-out-quint) both vt-slide-x;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 40px;
+  animation:
+    110ms ease-in both vt-fade reverse,
+    260ms ease-in-out both vt-slide-x reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -40px;
+  animation:
+    190ms ease-out 70ms both vt-fade,
+    260ms var(--ease-out-quint) both vt-slide-x;
+}
+html[dir="rtl"]::view-transition-old(.nav-forward),
+html[dir="rtl"]::view-transition-new(.nav-back) {
+  --slide-offset: 40px;
+}
+html[dir="rtl"]::view-transition-new(.nav-forward),
+html[dir="rtl"]::view-transition-old(.nav-back) {
+  --slide-offset: -40px;
+}
+/* untyped links: a quick cross-fade */
+::view-transition-group(*) {
+  animation-duration: 220ms;
+}
+::view-transition-group(.morph) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+/* ---------- Print / save as PDF: nothing may stay hidden waiting for a scroll */
+@media print {
+  .reveal[data-reveal],
+  .reveal-stagger[data-reveal] > * {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  .reading-bar,
+  [data-scene] {
+    display: none !important;
+  }
+}
+
+/* ---------- Reduced motion: everything above goes quiet */
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .animate-bob,
+  .animate-pop,
+  .animate-shake,
+  .scene-hint-hand,
+  .caret,
+  .marquee-track,
+  .count-now .count-up,
+  [data-reveal="in"] .count-up {
+    animation: none !important;
+  }
+  .reveal[data-reveal],
+  .reveal-stagger[data-reveal] > * {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  [data-reveal] .mark-sweep {
+    background-size: 100% 3px !important;
+    transition: none;
+  }
+  [data-tilt] {
+    transform: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
