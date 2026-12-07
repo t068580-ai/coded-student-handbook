@@ -88,12 +88,19 @@ Motion respects `prefers-reduced-motion`; 3D canvases pause off-screen and cap p
 
 ## Deploy
 
-Live at https://coded-student-handbook.vercel.app (Vercel project `coded-student-handbook`, linked in `.vercel/`).
-It was uploaded from this folder with the Vercel CLI, not from Git, so **edits go live only after another deploy**:
+Live at https://coded-student-handbook.vercel.app. Code: https://github.com/t068580-ai/coded-student-handbook
+
+The Vercel project `coded-student-handbook` is connected to that GitHub repository:
+
+- **Push to `master` → the live site updates automatically** (Vercel builds and deploys in about a minute).
+- Push any other branch → Vercel builds a private preview link for it, and the live site is untouched.
 
 ```bash
-npx vercel deploy --prod
+npm run lint && npm run build   # check locally first
+git push                        # master = production
 ```
+
+A manual deploy from this folder still works if ever needed: `npx vercel deploy --prod`.
 
 No environment variables are needed — the site has no secrets. The KIE key used to generate media lives in
 `../.env` (outside this app) and is never deployed; `.vercelignore` keeps `.env*` out of the upload.
